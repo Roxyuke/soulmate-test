@@ -1,0 +1,1676 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5e8ef">
+<title>测一测｜你的灵魂对应的正缘特质是什么</title>
+<style>
+:root {
+  --pink: #c887a4;
+  --purple: #937ab5;
+  --ink: #514459;
+  --muted: #938597;
+  --line: #ebdfe9;
+  --white: #fffdfd;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 10% 10%, #f8dce8, transparent 50%),
+    radial-gradient(ellipse at 90% 80%, #e1d9f5, transparent 50%),
+    #faf4f6;
+}
+
+button { font: inherit; cursor: pointer; }
+button:disabled { opacity: .38; cursor: not-allowed; }
+button:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
+[hidden] { display: none !important; }
+
+.app {
+  width: min(100% - 32px, 560px);
+  margin: auto;
+  padding: 32px 0;
+}
+
+.brand {
+  text-align: center;
+  color: #a78da8;
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-bottom: 22px;
+}
+
+.card {
+  background: rgba(255,253,253,.88);
+  border: 1px solid #ffffff;
+  border-radius: 30px;
+  padding: 32px 25px;
+  box-shadow: 0 16px 60px #92748f16;
+  animation: appear .38s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  50% { transform: translateY(-8px); }
+}
+
+.home { text-align: center; padding: 44px 26px; }
+
+.orbit {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  margin: 0 auto 28px;
+  border: 1px solid #e5c9dd;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #f7dfeb, transparent 70%);
+}
+
+.orbit::before {
+  content: "";
+  position: absolute;
+  inset: 14px -14px;
+  border: 1px solid #dacde7;
+  border-radius: 50%;
+  transform: rotate(-35deg);
+}
+
+.moon {
+  font-size: 76px;
+  animation: float 4s ease-in-out infinite;
+}
+
+.star {
+  position: absolute;
+  color: #c997b2;
+  font-size: 25px;
+}
+
+.star.one { top: 12px; right: 8px; }
+.star.two { bottom: 14px; left: 0; }
+.star.three { top: 43%; right: -26px; font-size: 14px; }
+
+.eyebrow {
+  color: var(--purple);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(24px, 6vw, 34px);
+  line-height: 1.6;
+  margin: 15px 0;
+  font-weight: 650;
+}
+
+.gradient-text {
+  color: var(--purple);
+  background: linear-gradient(120deg, #bd7897, #9179b7);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.intro {
+  font-size: 14px;
+  line-height: 2;
+  color: var(--muted);
+}
+
+.meta {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 26px 0;
+}
+
+.tag {
+  font-size: 11px;
+  background: #f4edf7;
+  color: #917aa3;
+  padding: 7px 12px;
+  border-radius: 30px;
+}
+
+.primary {
+  border: 0;
+  border-radius: 17px;
+  padding: 17px 22px;
+  width: 100%;
+  color: white;
+  background: linear-gradient(120deg, #cd91ae, #a28bc5);
+  box-shadow: 0 7px 20px #b28bb43b;
+  font-weight: 600;
+  transition: transform .18s, opacity .18s;
+}
+
+.primary:not(:disabled):active { transform: scale(.97); }
+
+.secondary {
+  border: 1px solid var(--line);
+  background: #faf6fa;
+  color: var(--ink);
+  border-radius: 15px;
+  padding: 14px 17px;
+  transition: background .2s;
+}
+
+.secondary:not(:disabled):hover { background: #f1e8f3; }
+
+.small {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.progress-head strong { color: var(--purple); }
+
+.progress {
+  height: 6px;
+  background: #eee6f0;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #e2a8bf, #a98dc9);
+  border-radius: 20px;
+  transition: width .35s ease;
+}
+
+.question-number {
+  color: #bd98b7;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.question-title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.65;
+  margin: 12px 0 25px;
+}
+
+.options { display: grid; gap: 12px; }
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 16px 14px;
+  min-height: 62px;
+  background: #fcf9fc;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.7;
+  transition: all .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.option:active { transform: scale(.98); }
+
+@media (hover: hover) {
+  .option:hover {
+    border-color: #cbaacb;
+    background: #faf0f7;
+  }
+}
+
+.option.selected {
+  background: #f3e8f5;
+  border-color: #ad8abc;
+  box-shadow: 0 0 0 2px #d9c2e240;
+}
+
+.letter {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: #eee5f1;
+  color: #9a80ac;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.selected .letter {
+  background: #b092c4;
+  color: white;
+}
+
+.navigation {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.tip {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 22px 0 0;
+}
+
+.result { padding: 25px 22px; }
+
+.result-top {
+  text-align: center;
+  padding: 18px 0 22px;
+}
+
+.result-icon {
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  margin: 14px auto;
+  background: linear-gradient(135deg, #f4dce8, #e8def6);
+  font-size: 46px;
+}
+
+.result-name {
+  font-size: clamp(25px, 6vw, 32px);
+  margin: 12px 0 6px;
+  line-height: 1.5;
+}
+
+.result-en {
+  color: #a38aab;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.result-tags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 18px;
+}
+
+.slogan {
+  margin: 12px 0 20px;
+  background: linear-gradient(135deg, #f8e8ef, #eee7f8);
+  border-radius: 18px;
+  padding: 20px 16px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #82688c;
+}
+
+.result-section {
+  border-top: 1px solid #f0e6ef;
+  padding: 18px 0 8px;
+}
+
+.result-section h3 {
+  font-size: 14px;
+  color: #9774a3;
+  margin: 0 0 10px;
+}
+
+.result-section p {
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0 0 10px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.profile-item {
+  background: #f9f3fa;
+  padding: 11px;
+  border-radius: 12px;
+  line-height: 1.7;
+  font-size: 12px;
+}
+
+.profile-item span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.dimension {
+  margin: 12px 0;
+}
+
+.dimension-label {
+  display: flex;
+  justify-content: space-between;
+  color: #8b7894;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.dimension-track {
+  height: 5px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e8dff2;
+}
+
+.dimension-fill {
+  height: 100%;
+  background: #cf9cb8;
+  border-radius: 10px;
+}
+
+details {
+  padding: 16px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+summary { cursor: pointer; }
+
+.result-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 17px;
+}
+
+.footer {
+  margin: 24px 0;
+  text-align: center;
+  color: #a797aa;
+  font-size: 10px;
+  letter-spacing: 1px;
+  line-height: 1.9;
+}
+
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #62506d;
+  color: white;
+  padding: 13px 20px;
+  border-radius: 30px;
+  font-size: 12px;
+  z-index: 10;
+  text-align: center;
+  max-width: 90%;
+}
+
+@media (min-width: 700px) {
+  .app { padding-top: 65px; }
+  .card { padding: 38px; }
+  .home { padding: 52px 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="app">
+  <div class="brand">S O U L · C O N N E C T</div>
+
+  <!-- 首页 -->
+  <section id="home" class="card home">
+    <div class="orbit" aria-hidden="true">
+      <span class="moon">🌙</span>
+      <span class="star one">✧</span>
+      <span class="star two">✦</span>
+      <span class="star three">✧</span>
+    </div>
+
+    <div class="eyebrow">SOULMATE PERSONALITY TEST</div>
+
+    <h1>
+      测一测｜你的灵魂对应的<br>
+      <span class="gradient-text">正缘特质是什么</span>
+    </h1>
+
+    <p class="intro">
+      那个与你同频的人，会是什么模样？<br>
+      藏在日常生活里的小小选择，<br>
+      或许早已透露了你心动的秘密。
+    </p>
+
+    <div class="meta">
+      <span class="tag">✦ 40道情景题</span>
+      <span class="tag">♡ 16种灵魂画像</span>
+      <span class="tag">☾ 约5分钟</span>
+    </div>
+
+    <button id="startBtn" class="primary">
+      开启我的缘分探索 ✧
+    </button>
+
+    <p class="small">
+      不用思考太久，选择最接近真实自己的答案。<br>
+      没有标准答案，也没有不够好的灵魂。
+    </p>
+  </section>
+
+  <!-- 答题页 -->
+  <section id="quiz" class="card" hidden>
+    <div class="progress-head">
+      <span>你的灵魂探索进度</span>
+      <strong id="progressText">0 / 40</strong>
+    </div>
+
+    <div class="progress"
+         role="progressbar"
+         aria-label="答题进度"
+         aria-valuemin="0"
+         aria-valuemax="40"
+         aria-valuenow="0"
+         id="progressBar">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+
+    <div id="questionContent">
+      <div id="questionNumber" class="question-number"></div>
+      <h2 id="questionTitle" class="question-title" tabindex="-1"></h2>
+      <div id="options" class="options" role="group"
+           aria-labelledby="questionTitle"></div>
+    </div>
+
+    <div class="navigation">
+      <button id="prevBtn" class="secondary">上一题</button>
+      <button id="nextBtn" class="primary" disabled>下一题 →</button>
+    </div>
+
+    <p class="tip" id="quizTip">相信你的第一反应 ♡</p>
+  </section>
+
+  <!-- 结果页 -->
+  <section id="result" class="card result" hidden>
+    <div id="resultContent"></div>
+
+    <div class="result-actions">
+      <button id="copyBtn" class="primary">♡ 复制我的正缘结果</button>
+      <button id="restartBtn" class="secondary">↻ 重新测试</button>
+    </div>
+
+    <p class="tip">截图分享给朋友，看看你们的正缘有什么不同！</p>
+  </section>
+
+  <footer class="footer">
+    SOUL CONNECT · 灵魂缘分研究所<br>
+    趣味人格测试，仅供娱乐与自我探索<br>
+    非专业心理测评，不预测真实伴侣身份
+  </footer>
+</main>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+"use strict";
+
+/*
+ 四组双向倾向：
+ 0：稳定节奏 S / 自由探索 F
+ 1：细腻感受 H / 理性思考 T
+ 2：独处充电 I / 热闹充电 E
+ 3：共同成长 G / 日常陪伴 C
+
+ 每道题同时涉及两个维度，四个选项对应四种组合。
+ 每组维度出现20次，避免单一维度权重过高。
+*/
+
+const questions = [
+
+  // 01 - 07：生活节奏与感受方式
+  {
+    d: [0,1],
+    q: "终于迎来一个完全不用上班上学的周六，你会？",
+    a: [
+      "睡到自然醒，去常去的咖啡店慢慢待着",
+      "把房间收拾好，顺便处理一下积攒的事情",
+      "随机选一家没去过的小店，看看今天有什么惊喜",
+      "研究一下最近收藏的新鲜活动，挑一个去体验"
+    ],
+    v: [[1,1],[1,-1],[-1,1],[-1,-1]]
+  },
+  {
+    d: [0,1],
+    q: "旅行途中突然下起大雨，原本的安排全乱了。",
+    a: [
+      "找个屋檐听雨，觉得这种意外也挺浪漫",
+      "迅速搜索附近可以替代的室内景点",
+      "回酒店窝着，舒舒服服地等雨停",
+      "重新规划路线，尽可能保住原来的行程"
+    ],
+    v: [[-1,1],[-1,-1],[1,1],[1,-1]]
+  },
+  {
+    d: [0,1],
+    q: "买了很久的东西终于到货，你更享受哪个瞬间？",
+    a: [
+      "按照期待的样子使用它，发现果然很合适",
+      "研究它还有什么没发现的新功能",
+      "拆开包装时那种被生活奖励的小幸福",
+      "完全没想到实物比想象中还要有趣"
+    ],
+    v: [[1,-1],[-1,-1],[1,1],[-1,1]]
+  },
+  {
+    d: [0,1],
+    q: "走进一家很有氛围的书店，你会先去哪儿？",
+    a: [
+      "直奔自己感兴趣的固定分类",
+      "翻开一本封面莫名吸引我的书",
+      "看看有没有能解决最近困惑的新书",
+      "找一个舒服的位置，重读喜欢的作家"
+    ],
+    v: [[1,-1],[-1,1],[-1,-1],[1,1]]
+  },
+  {
+    d: [0,1],
+    q: "手机相册里，你最舍不得删除的是？",
+    a: [
+      "朋友随手拍下的那些有温度的日常",
+      "整理好的重要资料和有用截图",
+      "旅行时偶然拍到的奇怪又好看的画面",
+      "记录新技能、新尝试的过程照片"
+    ],
+    v: [[1,1],[1,-1],[-1,1],[-1,-1]]
+  },
+  {
+    d: [0,1],
+    q: "晚上突然想点外卖，你通常怎么选？",
+    a: [
+      "挑一家没吃过的，研究评价和菜单",
+      "收藏夹里那家永远不会出错的店",
+      "今天心情适合什么，就点什么",
+      "还是熟悉的口味，吃完心里特别舒服"
+    ],
+    v: [[-1,-1],[1,-1],[-1,1],[1,1]]
+  },
+  {
+    d: [0,1],
+    q: "如果房间里只能放一种装饰品，你选？",
+    a: [
+      "一盏每天都能用到的设计感台灯",
+      "装着旧照片和纪念物的小相框",
+      "旅行途中淘来的独特小物件",
+      "可以随心更换组合的模块化摆件"
+    ],
+    v: [[1,-1],[1,1],[-1,1],[-1,-1]]
+  },
+
+  // 08 - 14：社交能量与关系方向
+  {
+    d: [2,3],
+    q: "难得有一整个下午空闲，你最想？",
+    a: [
+      "和朋友一起学个新东西",
+      "自己专心完成一个搁置很久的小计划",
+      "窝在家里享受安静的独处时间",
+      "约熟悉的人吃饭聊天，什么都不赶"
+    ],
+    v: [[-1,1],[1,1],[1,-1],[-1,-1]]
+  },
+  {
+    d: [2,3],
+    q: "朋友给你发来一个陌生兴趣社团的邀请。",
+    a: [
+      "先自己了解一下，感兴趣再认真学",
+      "去看看，说不定能认识有趣的新朋友",
+      "比起新活动，更想约熟人过个悠闲周末",
+      "不太想出门，在家做喜欢的事情就好"
+    ],
+    v: [[1,1],[-1,1],[-1,-1],[1,-1]]
+  },
+  {
+    d: [2,3],
+    q: "如果拥有一个属于自己的小空间，你会把它变成？",
+    a: [
+      "能招待朋友的温馨客厅",
+      "专注阅读和工作的个人书房",
+      "舒服到可以发一整天呆的小窝",
+      "大家能一起交流创意的小工作室"
+    ],
+    v: [[-1,-1],[1,1],[1,-1],[-1,1]]
+  },
+  {
+    d: [2,3],
+    q: "发现一部特别喜欢的电影，你的第一反应是？",
+    a: [
+      "自己再看一遍，慢慢品味",
+      "约朋友一起看，顺便聊聊最近的生活",
+      "查影评和导演资料，探索背后的表达",
+      "拉朋友讨论电影里的那些有趣观点"
+    ],
+    v: [[1,-1],[-1,-1],[1,1],[-1,1]]
+  },
+  {
+    d: [2,3],
+    q: "结束忙碌的一周，哪种安排最能让你回血？",
+    a: [
+      "朋友组局，吃饭聊天到自然散场",
+      "独自运动，顺便挑战一个新的目标",
+      "洗个热水澡，躺着追剧",
+      "参加一次自己感兴趣的线下分享会"
+    ],
+    v: [[-1,-1],[1,1],[1,-1],[-1,1]]
+  },
+  {
+    d: [2,3],
+    q: "生日礼物四选一，你最喜欢哪份？",
+    a: [
+      "一本期待很久的书或课程",
+      "和好朋友一起体验的新项目",
+      "一套可以独自在家享受的香薰",
+      "朋友们准备的温馨生日聚餐"
+    ],
+    v: [[1,1],[-1,1],[1,-1],[-1,-1]]
+  },
+  {
+    d: [2,3],
+    q: "当你想记录自己的生活，你更倾向于？",
+    a: [
+      "写日记，整理这段时间的成长",
+      "拍些日常照片，自己偶尔翻翻",
+      "做一个新挑战的系列记录，和大家交流",
+      "随手分享生活碎片，和朋友互动"
+    ],
+    v: [[1,1],[1,-1],[-1,1],[-1,-1]]
+  },
+
+  // 15 - 21：节奏与社交模式
+  {
+    d: [0,2],
+    q: "第一次到一个陌生城市，你最想怎么逛？",
+    a: [
+      "一个人漫无目的地走走",
+      "提前做好攻略，约朋友按路线打卡",
+      "和同行的人随机发现有趣的小巷",
+      "独自走一遍提前收藏的路线"
+    ],
+    v: [[-1,1],[1,-1],[-1,-1],[1,1]]
+  },
+  {
+    d: [0,2],
+    q: "一个聚会马上开始，但你几乎不认识其他人。",
+    a: [
+      "先找到熟悉的人，慢慢进入状态",
+      "主动和不同的人聊聊，看看有什么共同爱好",
+      "找个安静角落观察现场，随缘交流",
+      "提前了解聚会安排，再和大家熟悉起来"
+    ],
+    v: [[1,1],[-1,-1],[-1,1],[1,-1]]
+  },
+  {
+    d: [0,2],
+    q: "朋友突然问你今晚要不要出门。",
+    a: [
+      "好呀，临时起意才有趣",
+      "看看日程，安排得开就一起去",
+      "今晚想待在家，下次提前约我",
+      "也许会突然决定自己出去散个步"
+    ],
+    v: [[-1,-1],[1,-1],[1,1],[-1,1]]
+  },
+  {
+    d: [0,2],
+    q: "有一个月的免费健身体验，你怎么使用？",
+    a: [
+      "制定个人训练计划，自己坚持",
+      "约朋友固定时间一起运动",
+      "每天按心情体验不同器械",
+      "尝试各种团体课程，顺便认识新朋友"
+    ],
+    v: [[1,1],[1,-1],[-1,1],[-1,-1]]
+  },
+  {
+    d: [0,2],
+    q: "周末市集上，什么最吸引你？",
+    a: [
+      "有熟悉摊主的常逛小摊",
+      "和朋友一起找好吃的老店",
+      "随机和有趣的手艺人聊聊天",
+      "自己慢慢翻找没见过的小物件"
+    ],
+    v: [[1,1],[1,-1],[-1,-1],[-1,1]]
+  },
+  {
+    d: [0,2],
+    q: "如果要给自己放一个三天小假，你会？",
+    a: [
+      "一个人去熟悉的地方住两晚",
+      "和朋友安排一趟舒适的短途游",
+      "买张车票，自己去没去过的城市",
+      "拉朋友开启一场说走就走的旅行"
+    ],
+    v: [[1,1],[1,-1],[-1,1],[-1,-1]]
+  },
+  {
+    d: [0,2],
+    q: "参加一个手工体验活动，你喜欢怎样的过程？",
+    a: [
+      "自由发挥，和旁边的人交换创意",
+      "按照教程自己慢慢做完",
+      "和朋友一起跟着老师完成作品",
+      "独自尝试一些教程里没有的做法"
+    ],
+    v: [[-1,-1],[1,1],[1,-1],[-1,1]]
+  },
+
+  // 22 - 28：情绪反应与成长取向
+  {
+    d: [1,3],
+    q: "朋友告诉你，最近一件很重要的事没有成功。",
+    a: [
+      "先听听对方的委屈，陪着缓一缓",
+      "帮对方分析过程，寻找下一次的突破口",
+      "鼓励对方发现这段经历里值得肯定的部分",
+      "帮忙把眼前需要处理的小事情理顺"
+    ],
+    v: [[1,-1],[-1,1],[1,1],[-1,-1]]
+  },
+  {
+    d: [1,3],
+    q: "一段时间特别忙，你会给未来的自己留下什么？",
+    a: [
+      "一份更合理的休息和生活安排",
+      "一封记录感受、鼓励自己的信",
+      "一份关于下一阶段的行动清单",
+      "一段温柔的话，提醒自己好好生活"
+    ],
+    v: [[-1,-1],[1,1],[-1,1],[1,-1]]
+  },
+  {
+    d: [1,3],
+    q: "一个让你感到特别幸福的瞬间，通常是？",
+    a: [
+      "终于弄懂了一个困扰自己很久的问题",
+      "有人记得我随口提过的一件小事",
+      "生活里需要处理的事情都顺顺利利",
+      "有人理解并支持我正在尝试的改变"
+    ],
+    v: [[-1,1],[1,-1],[-1,-1],[1,1]]
+  },
+  {
+    d: [1,3],
+    q: "收到朋友送来的手写卡片，你最喜欢哪种内容？",
+    a: [
+      "写着我们一起经历的可爱小事",
+      "真诚指出我最近做得很棒的地方",
+      "附上我们接下来能一起实现的计划",
+      "简单写着具体的关心和生活提醒"
+    ],
+    v: [[1,-1],[1,1],[-1,1],[-1,-1]]
+  },
+  {
+    d: [1,3],
+    q: "看见别人完成了一个很厉害的目标，你会？",
+    a: [
+      "被故事打动，也想勇敢尝试自己的梦想",
+      "研究对方是怎么做到的",
+      "真心替对方开心，继续享受自己的生活",
+      "看看有没有可以借鉴到日常里的方法"
+    ],
+    v: [[1,1],[-1,1],[1,-1],[-1,-1]]
+  },
+  {
+    d: [1,3],
+    q: "和亲近的人产生不同意见，你更习惯？",
+    a: [
+      "先弄清彼此的感受，恢复舒服的相处状态",
+      "梳理分歧原因，找到长期有效的解决方式",
+      "理解对方的视角，看看彼此能学到什么",
+      "商量一个眼下双方都能接受的办法"
+    ],
+    v: [[1,-1],[-1,1],[1,1],[-1,-1]]
+  },
+  {
+    d: [1,3],
+    q: "如果今天能收到一条来自未来自己的消息，你希望是？",
+    a: [
+      "你想做的那些事情，后来真的做到了",
+      "放心，你现在拥有的幸福都值得珍惜",
+      "你学会了更有效地安排自己的生活",
+      "你比现在更懂自己，也更有勇气了"
+    ],
+    v: [[-1,1],[1,-1],[-1,-1],[1,1]]
+  },
+
+  // 29 - 34：生活节奏与长期方向
+  {
+    d: [0,3],
+    q: "如果拥有一个不用考虑工作的假期，你会？",
+    a: [
+      "维持舒服的日常，给自己充足的休息",
+      "尝试一直想体验却没机会体验的事情",
+      "系统地学会一项感兴趣的技能",
+      "去一个陌生地方，随意感受当地生活"
+    ],
+    v: [[1,-1],[-1,1],[1,1],[-1,-1]]
+  },
+  {
+    d: [0,3],
+    q: "如果可以重新布置一次自己的生活，你最先做什么？",
+    a: [
+      "建立一套更有条理的生活习惯",
+      "给自己制定长期学习和成长计划",
+      "尝试一种全新的生活方式",
+      "给生活增加一些没有目的的小乐趣"
+    ],
+    v: [[1,-1],[1,1],[-1,1],[-1,-1]]
+  },
+  {
+    d: [0,3],
+    q: "收藏夹里有很多从来没实现的愿望，你准备？",
+    a: [
+      "挑一个值得长期坚持的，安排时间实现",
+      "今天随便挑一个，立刻行动",
+      "把最能提升生活舒适度的先实现",
+      "先去体验一个有挑战、能拓宽眼界的愿望"
+    ],
+    v: [[1,1],[-1,-1],[1,-1],[-1,1]]
+  },
+  {
+    d: [0,3],
+    q: "如果生活是一款游戏，你最喜欢哪种玩法？",
+    a: [
+      "经营自己的小家，每天收获一点幸福",
+      "探索开放地图，寻找隐藏剧情",
+      "认真升级技能，逐步解锁目标",
+      "不断挑战新关卡，探索不同可能性"
+    ],
+    v: [[1,-1],[-1,-1],[1,1],[-1,1]]
+  },
+  {
+    d: [0,3],
+    q: "突然拥有一笔可以自由支配的小奖金，你想？",
+    a: [
+      "升级日常用品，让每天都更舒服",
+      "报一个认真考虑了很久的课程",
+      "来一场临时决定的小旅行",
+      "体验一个可能打开新世界的项目"
+    ],
+    v: [[1,-1],[1,1],[-1,-1],[-1,1]]
+  },
+  {
+    d: [0,3],
+    q: "以下哪种生活画面最让你向往？",
+    a: [
+      "固定的小目标正在一个个实现",
+      "每隔一段时间就有新的见闻和成长",
+      "熟悉的小路、喜欢的晚餐、安稳的夜晚",
+      "随时可以发现生活里的意外惊喜"
+    ],
+    v: [[1,1],[-1,1],[1,-1],[-1,-1]]
+  },
+
+  // 35 - 40：感受方式与社交能量
+  {
+    d: [1,2],
+    q: "看完一场很震撼的演出，你会？",
+    a: [
+      "自己沉浸在刚才的情绪里",
+      "和朋友兴奋地分享喜欢的片段",
+      "独自研究演出背后的创作细节",
+      "和朋友讨论技术、编排和舞台设计"
+    ],
+    v: [[1,1],[1,-1],[-1,1],[-1,-1]]
+  },
+  {
+    d: [1,2],
+    q: "遇到一件让自己有些心烦的小事，你会？",
+    a: [
+      "先自己想清楚发生了什么",
+      "找熟悉的人聊一聊自己的感受",
+      "给自己留点安静时间，慢慢消化",
+      "找朋友交换意见，看看有没有解决办法"
+    ],
+    v: [[-1,1],[1,-1],[1,1],[-1,-1]]
+  },
+  {
+    d: [1,2],
+    q: "发现一个很有趣的新话题，你通常会？",
+    a: [
+      "发给朋友，看看大家有什么看法",
+      "自己深入查资料，越研究越上头",
+      "收藏起来，享受它带来的独特感受",
+      "分享给懂这个话题的人，一起分析"
+    ],
+    v: [[1,-1],[-1,1],[1,1],[-1,-1]]
+  },
+  {
+    d: [1,2],
+    q: "深夜打开音乐软件，你最可能在做什么？",
+    a: [
+      "找一首歌陪自己安静地待一会儿",
+      "研究最近喜欢的音乐人和作品风格",
+      "给朋友分享一首很符合此刻心情的歌",
+      "和朋友一起整理好听的歌单"
+    ],
+    v: [[1,1],[-1,1],[1,-1],[-1,-1]]
+  },
+  {
+    d: [1,2],
+    q: "如果朋友邀请你参加一次小型读书会，你会？",
+    a: [
+      "分享书里最打动自己的段落",
+      "提前独自梳理书中的逻辑",
+      "更喜欢自己阅读，慢慢感受内容",
+      "很期待和大家讨论不同的观点"
+    ],
+    v: [[1,-1],[-1,1],[1,1],[-1,-1]]
+  },
+  {
+    d: [1,2],
+    q: "最后一题，此刻如果收到一颗来自宇宙的星星，你会？",
+    a: [
+      "给它取个名字，偷偷收藏起来",
+      "叫上朋友一起分享这个奇妙瞬间",
+      "仔细观察它，研究它到底有什么特别",
+      "召集大家，开一场关于星星的脑洞大会"
+    ],
+    v: [[1,1],[1,-1],[-1,1],[-1,-1]]
+  }
+];
+
+/*
+ 16种正缘画像。
+ 地域、学历和外貌仅作为虚构氛围设定，
+ 并非通过性格推断现实人物的个人属性。
+*/
+
+const profiles = {
+  SHIG: {
+    name: "月光系并肩恋人",
+    en: "THE MOONLIGHT PARTNER",
+    icon: "🌙",
+    tags: ["温柔坚定","精神同频","长期主义"],
+    personality: "情绪稳定、细腻有分寸，愿意认真理解你的目标。不会用爱限制你，而是陪你把想做的事情慢慢实现。",
+    looks: "清冷耐看，干净知性",
+    city: "杭州的湖畔书店",
+    education: "研究生感，热爱学习",
+    scene: "自习室或行业分享会",
+    why: "你享受稳定，却并不甘于停滞。你需要的不是时时刻刻黏在一起，而是有人看见你的努力，也懂得你安静背后的柔软。",
+    hidden: "你属于隐形浪漫主义者。嘴上说着顺其自然，心里早就记住了每一个值得纪念的小瞬间。",
+    egg: "专属恋爱技能：各自努力，见面充电。",
+    slogan: "我们不必成为彼此的世界，但可以一起看更大的世界。"
+  },
+
+  SHIC: {
+    name: "暖灯系治愈恋人",
+    en: "THE WARM LIGHT",
+    icon: "🕯️",
+    tags: ["细水长流","温柔可靠","偏爱具象化"],
+    personality: "耐心、体贴，擅长把关心藏进日常。会记得你的口味，也会尊重你想安静待着的时间。",
+    looks: "柔和眉眼，温暖自然",
+    city: "成都的安静街巷",
+    education: "本科或研究生故事设定",
+    scene: "社区咖啡店或书店",
+    why: "比起盛大的浪漫，你更容易被稳定的小事打动。对你而言，真正的亲密是不用努力表现，也能舒舒服服地待在一起。",
+    hidden: "你有很强的生活幸福感捕捉能力，一顿好吃的饭、一句被记住的话，都可能成为你的快乐存档。",
+    egg: "心动开关：记得你不吃什么。",
+    slogan: "最好的浪漫，是每一个平凡日子都有人认真对待。"
+  },
+
+  SHEG: {
+    name: "太阳系成长搭子",
+    en: "THE SUNSHINE ALLY",
+    icon: "🌻",
+    tags: ["积极真诚","双向奔赴","共同进步"],
+    personality: "开朗而可靠，愿意为彼此的目标加油。能把生活安排得有条理，也会主动创造浪漫。",
+    looks: "阳光笑容，明朗有活力",
+    city: "深圳的海边步道",
+    education: "研究生感，探索型学习者",
+    scene: "朋友聚会或学习活动",
+    why: "你喜欢分享快乐，也希望有人与你一起成长。你容易被那种既能接住情绪，又能认真兑现承诺的人吸引。",
+    hidden: "你不是单纯喜欢热闹，你喜欢的是有回应、有意义的互动。",
+    egg: "情侣隐藏副本：互相庆祝每一次进步。",
+    slogan: "好的爱情，是两个人一起把日子过成上升曲线。"
+  },
+
+  SHEC: {
+    name: "奶油系甜心恋人",
+    en: "THE SWEET COMPANION",
+    icon: "🍰",
+    tags: ["高回应","生活感","温暖亲切"],
+    personality: "有耐心、爱分享，擅长制造生活中的小快乐。能把普通的晚饭和散步变成值得期待的约会。",
+    looks: "亲和笑眼，柔软清爽",
+    city: "广州的甜品小店",
+    education: "本科或其他多元学习经历",
+    scene: "熟人聚会或美食市集",
+    why: "你珍惜人与人之间的真实连接，比起遥远的理想剧情，更喜欢有人认真参与自己的每一天。",
+    hidden: "你很擅长发现别人身上的可爱之处，也是朋友圈里的快乐收藏家。",
+    egg: "恋爱名场面：晚饭吃什么可以讨论半小时。",
+    slogan: "想和你把普通的一天，过成值得收藏的一天。"
+  },
+
+  STIG: {
+    name: "雪松系智性恋人",
+    en: "THE CEDAR INTELLECT",
+    icon: "🌲",
+    tags: ["理性克制","能力吸引","可靠独立"],
+    personality: "思路清晰、做事有始有终。尊重边界，欣赏你的能力，愿意和你进行真正有内容的交流。",
+    looks: "简约利落，书卷气质",
+    city: "上海的设计书店",
+    education: "硕博气质，专业型学习者",
+    scene: "工作项目或学术活动",
+    why: "你很在意行动与承诺是否一致。真正吸引你的，往往不是热烈的开场，而是对方在相处中展现的判断力和可靠性。",
+    hidden: "你可能是隐藏的细节控。逻辑在线、言行一致，在你这里本身就是一种浪漫。",
+    egg: "心动密码：靠谱，并且聊得来。",
+    slogan: "真正的默契，是懂彼此的沉默，也欣赏彼此的锋芒。"
+  },
+
+  STIC: {
+    name: "港湾系安心恋人",
+    en: "THE QUIET HARBOR",
+    icon: "⚓",
+    tags: ["言行一致","尊重空间","务实温柔"],
+    personality: "不爱过度表现，但非常重视实际行动。遇到问题愿意商量，也会把两个人的小生活照顾妥帖。",
+    looks: "低调耐看，干净沉稳",
+    city: "南京的梧桐街道",
+    education: "专业技能型学习背景",
+    scene: "日常工作或兴趣小组",
+    why: "你喜欢清晰、有秩序的相处，不需要时刻证明感情的存在。能够让你放松的人，通常拥有稳定的行为和成熟的沟通方式。",
+    hidden: "你对幸福的定义其实很具体：事情能商量，承诺能兑现，生活能一起过好。",
+    egg: "浪漫天赋：把未来落实到具体安排。",
+    slogan: "比起漂亮的承诺，我更喜欢有你参与的明天。"
+  },
+
+  STEG: {
+    name: "星轨系战略恋人",
+    en: "THE ORBIT PARTNER",
+    icon: "🪐",
+    tags: ["有行动力","目标清晰","默契并肩"],
+    personality: "有主见、善沟通，既能独立处理事情，也愿意与你共同规划生活。喜欢把想法变成真正的行动。",
+    looks: "利落大方，成熟自信",
+    city: "北京的城市展览馆",
+    education: "研究生或专业进修型背景",
+    scene: "行业活动或合作项目",
+    why: "你享受有质量的交流，也在意生活是否朝着期待的方向发展。你容易欣赏有能力、愿意合作而非互相消耗的人。",
+    hidden: "你有隐藏的双人组队意识：一个人可以做得很好，两个人也可以互相成就。",
+    egg: "约会隐藏玩法：聊着聊着就有了新计划。",
+    slogan: "心动是起点，互相成就是我们共同的剧情。"
+  },
+
+  STEC: {
+    name: "橡木系生活合伙人",
+    en: "THE OAK COMPANION",
+    icon: "🍂",
+    tags: ["务实可靠","擅长沟通","烟火气"],
+    personality: "成熟随和、善于协调，能够把日常事务处理得井井有条，也愿意和你分享平凡生活的快乐。",
+    looks: "自然大方，舒适有质感",
+    city: "苏州的老街茶馆",
+    education: "本科或实务经验丰富",
+    scene: "朋友介绍或生活社群",
+    why: "你喜欢有来有往的相处，也重视生活中的实际体验。对你而言，能够好好沟通并一起解决问题，就是很有分量的亲密。",
+    hidden: "你很有把普通生活经营出幸福感的潜力。",
+    egg: "最佳情侣组合：一个做攻略，一个负责执行。",
+    slogan: "相爱不只是心动，也是一起把日子过得有声有色。"
+  },
+
+  FHIG: {
+    name: "银河系灵魂共鸣者",
+    en: "THE GALAXY SOUL",
+    icon: "🌌",
+    tags: ["精神共振","思想自由","温柔深邃"],
+    personality: "有丰富的内心世界，愿意理解不同的人生选择。既能与你探讨远方，也懂得尊重独处的价值。",
+    looks: "清冷文艺，眼神有故事",
+    city: "大理的独立书店",
+    education: "跨学科探索型学习者",
+    scene: "艺术展或独立旅行",
+    why: "你对世界保有好奇，却不一定愿意向所有人展示内心。你需要的同频感，是有人理解那些你说到一半就停下来的想法。",
+    hidden: "你的脑海里可能住着一个小宇宙，日常看似平静，其实随时都有新灵感。",
+    egg: "心动瞬间：对方居然听懂了你的奇怪比喻。",
+    slogan: "世界很大，但终于有人读得懂我的宇宙。"
+  },
+
+  FHIC: {
+    name: "晚风系浪漫恋人",
+    en: "THE EVENING BREEZE",
+    icon: "🫧",
+    tags: ["松弛自由","细腻浪漫","舒服陪伴"],
+    personality: "随和、有趣、善于感受生活。不会催促你成为某种样子，愿意和你享受没有明确目的的时光。",
+    looks: "慵懒自然，清透氛围感",
+    city: "厦门的海边小路",
+    education: "人文艺术或自学型兴趣",
+    scene: "海边散步或旧物市集",
+    why: "你容易被微小而特别的事物吸引，也珍惜属于自己的安静。真正适合你的陪伴，是既有自由，又有随时可以靠近的温度。",
+    hidden: "你拥有隐藏的氛围感天赋，普通的路灯、晚霞和音乐都能被你变成故事。",
+    egg: "理想约会：不看时间，随便走走。",
+    slogan: "不必赶路，喜欢的人就在身边。"
+  },
+
+  FHEG: {
+    name: "极光系冒险恋人",
+    en: "THE AURORA EXPLORER",
+    icon: "🌈",
+    tags: ["热烈鲜活","灵感丰富","自由成长"],
+    personality: "热爱体验新事物，有感染力，也愿意认真倾听。喜欢与你分享新发现，鼓励你探索更多可能性。",
+    looks: "灵动明亮，个人风格鲜明",
+    city: "重庆的山城街道",
+    education: "跨专业或国际交流型背景",
+    scene: "旅行或创意活动",
+    why: "你喜欢生活有变化、有交流、有值得期待的新故事。比起被安排好的人生，你更希望遇到愿意和你一起探索的人。",
+    hidden: "你可能自带快乐扩散功能，遇见喜欢的事情就特别想拉人一起体验。",
+    egg: "情侣任务：每个月解锁一次新体验。",
+    slogan: "想和你一起收集这个世界的漂亮瞬间。"
+  },
+
+  FHEC: {
+    name: "蜜桃系快乐恋人",
+    en: "THE PEACH POP",
+    icon: "🍑",
+    tags: ["有趣好聊","自然亲密","快乐共享"],
+    personality: "拥有轻松的幽默感，喜欢分享，也懂得照顾感受。和你在一起时，日常总能多出一些好玩的剧情。",
+    looks: "笑容明媚，俏皮有活力",
+    city: "长沙的夜晚街区",
+    education: "多元兴趣型学习背景",
+    scene: "朋友组局或音乐活动",
+    why: "你很重视相处时的自然感。比起精心设计的浪漫，你更容易因为一句接得住的梗、一个不期而遇的惊喜而心动。",
+    hidden: "你拥有隐藏的可爱雷达，越熟悉的人越能见到你有趣的一面。",
+    egg: "情侣隐藏技能：互发表情包也能聊很久。",
+    slogan: "和你在一起，连无聊都变成了一件好玩的事。"
+  },
+
+  FTIG: {
+    name: "流星系思维探索者",
+    en: "THE COMET MIND",
+    icon: "☄️",
+    tags: ["独立聪明","思想开放","探索未知"],
+    personality: "好奇心旺盛，擅长独立思考。对新领域有探索欲，也愿意与你分享知识和不同视角。",
+    looks: "清爽特别，简洁有辨识度",
+    city: "上海的科技展馆",
+    education: "研究型或跨学科学习背景",
+    scene: "专业交流或新技术活动",
+    why: "你喜欢保留自己的判断和空间，也容易被新鲜有趣的想法吸引。真正让你心动的，可能是一次意料之外的高质量对话。",
+    hidden: "你很可能拥有随机开启新兴趣的技能，研究一件小事也能意外打开新世界。",
+    egg: "恋爱心动点：对方给你推荐了真正有意思的东西。",
+    slogan: "灵魂有趣，思想自由，爱情也可以是一场探索。"
+  },
+
+  FTIC: {
+    name: "云朵系自由恋人",
+    en: "THE FREE CLOUD",
+    icon: "☁️",
+    tags: ["不失边界","松弛自在","默契陪伴"],
+    personality: "独立随和，沟通直接但不强势。拥有自己的兴趣，也允许彼此用舒服的方式度过时间。",
+    looks: "简约随性，自然舒展",
+    city: "昆明的午后咖啡馆",
+    education: "实践与自主学习型背景",
+    scene: "咖啡馆或个人兴趣活动",
+    why: "你喜欢自由的节奏，也重视相处的舒适度。不需要所有事情都同步，能够自在地各做各的，偶尔分享发现，就已经很好。",
+    hidden: "你擅长独处，也有把快乐分享给亲近之人的能力。",
+    egg: "专属约会：面对面坐着，各玩各的也不尴尬。",
+    slogan: "我们各自自由，也可以随时奔向彼此。"
+  },
+
+  FTEG: {
+    name: "海风系开拓恋人",
+    en: "THE OCEAN PIONEER",
+    icon: "🌊",
+    tags: ["开阔有趣","积极行动","彼此成就"],
+    personality: "擅长沟通、充满探索欲，喜欢新的见闻和挑战。能够与你讨论想法，并把有趣的计划变成行动。",
+    looks: "自信清爽，运动休闲感",
+    city: "深圳的创意园区",
+    education: "跨领域或专业进修型背景",
+    scene: "创业活动或户外体验",
+    why: "你对未知保持兴趣，也享受和别人碰撞思维。能够给你带来启发，又尊重你独立判断的人，往往会让你产生持续的好感。",
+    hidden: "你可能拥有说到做到的探索欲，一句要不试试，就能开启新的生活副本。",
+    egg: "情侣终极任务：一起完成愿望清单。",
+    slogan: "与其等待故事发生，不如和你一起创造故事。"
+  },
+
+  FTEC: {
+    name: "柠檬系默契搭子",
+    en: "THE LEMON SPARK",
+    icon: "🍋",
+    tags: ["聪明幽默","轻松沟通","生活有趣"],
+    personality: "反应快、有幽默感，擅长把复杂的事情简单化。愿意分享生活，也能及时回应彼此的真实需求。",
+    looks: "清爽明快，笑起来有感染力",
+    city: "武汉的美食街巷",
+    education: "实务技能与多元兴趣背景",
+    scene: "桌游聚会或朋友活动",
+    why: "你喜欢轻松、直接、有趣的交流，不希望每件事都变成猜谜游戏。能与你接住玩笑、也能认真解决问题的人，会让你感觉特别舒服。",
+    hidden: "你拥有把平凡日常变得有趣的能力，偶尔一句话就能成为朋友们的年度名梗。",
+    egg: "情侣隐藏成就：拥有一套外人听不懂的暗号。",
+    slogan: "最好的默契，是一起笑，也能一起认真生活。"
+  }
+};
+
+// 个性化补充：根据实际维度强度生成结果细节
+const dimensionNotes = [
+  [
+    "你更享受可预期的生活节奏，稳定的行动会比短暂的惊喜更容易积累你的信任。",
+    "你更享受新鲜感和选择的自由，舒服的关系应该为探索留出空间。"
+  ],
+  [
+    "你对语气、氛围和细节比较敏锐，被理解的感受对你尤其重要。",
+    "你容易从清晰的沟通和具体行动中获得安全感，欣赏能够共同解决问题的人。"
+  ],
+  [
+    "你需要适当的独处时间，真正亲近的人不必时时刻刻占据你的注意力。",
+    "你享受有回应的互动，能够共享见闻和快乐的人更容易与你建立连接。"
+  ],
+  [
+    "你倾向于欣赏可以互相启发、共同拓展人生可能性的关系。",
+    "你很重视日常陪伴的质量，平凡生活中的温暖同样能够让你心动。"
+  ]
+];
+
+const tips = [
+  "相信你的第一反应 ♡",
+  "每个选择都藏着一点你的独特性",
+  "没有正确答案，舒服就好",
+  "生活的小细节，也有自己的答案",
+  "正在慢慢拼出你的灵魂画像",
+  "不必成为任何人期待的模样",
+  "你的答案，只需要忠于你自己"
+];
+
+const N = questions.length;
+let current = 0;
+let answers = Array(N).fill(null);
+let orders = [];
+let shareText = "";
+let toastTimer;
+
+const $ = id => document.getElementById(id);
+
+function showPage(page) {
+  ["home", "quiz", "result"].forEach(id => {
+    $(id).hidden = id !== page;
+  });
+
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+// 随机排列选项，避免固定选项位置影响答题
+function shuffle(list) {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startTest() {
+  current = 0;
+  answers = Array(N).fill(null);
+  orders = questions.map(() => shuffle([0,1,2,3]));
+  shareText = "";
+  showPage("quiz");
+  renderQuestion();
+}
+
+function updateProgress() {
+  const completed = answers.filter(a => a !== null).length;
+  $("progressText").textContent = `${completed} / ${N}`;
+  $("progressFill").style.width = `${completed / N * 100}%`;
+  $("progressBar").setAttribute("aria-valuenow", completed);
+}
+
+function renderQuestion() {
+  const question = questions[current];
+
+  $("questionNumber").textContent =
+    `QUESTION ${String(current + 1).padStart(2, "0")} / ${N}`;
+
+  $("questionTitle").textContent = question.q;
+  $("options").replaceChildren();
+
+  orders[current].forEach((optionIndex, displayIndex) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option";
+
+    const selected = answers[current] === optionIndex;
+    if (selected) btn.classList.add("selected");
+    btn.setAttribute("aria-pressed", selected);
+
+    const letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = "ABCD"[displayIndex];
+    letter.setAttribute("aria-hidden", "true");
+
+    const label = document.createElement("span");
+    label.textContent = question.a[optionIndex];
+
+    btn.append(letter, label);
+    btn.addEventListener("click", () => selectAnswer(optionIndex));
+    $("options").appendChild(btn);
+  });
+
+  $("prevBtn").disabled = current === 0;
+  $("nextBtn").disabled = answers[current] === null;
+  $("nextBtn").textContent =
+    current === N - 1 ? "查看我的正缘 ✦" : "下一题 →";
+
+  $("quizTip").textContent =
+    current === N - 1
+    ? "你的灵魂画像即将揭晓 ✧"
+    : tips[Math.floor(current / 3) % tips.length];
+
+  updateProgress();
+
+  const content = $("questionContent");
+  if (typeof content.animate === "function" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    content.animate(
+      [
+        { opacity: 0, transform: "translateY(7px)" },
+        { opacity: 1, transform: "translateY(0)" }
+      ],
+      { duration: 220, easing: "ease-out" }
+    );
+  }
+
+  $("questionTitle").focus({ preventScroll: true });
+}
+
+function selectAnswer(optionIndex) {
+  answers[current] = optionIndex;
+
+  [...$("options").children].forEach((button, i) => {
+    const selected = orders[current][i] === optionIndex;
+    button.classList.toggle("selected", selected);
+    button.setAttribute("aria-pressed", selected);
+  });
+
+  $("nextBtn").disabled = false;
+  updateProgress();
+}
+
+function nextQuestion() {
+  if (answers[current] === null) return;
+
+  if (current < N - 1) {
+    current++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } else {
+    calculateResult();
+  }
+}
+
+function prevQuestion() {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+}
+
+// 评分：累计双向维度得分，按全部答案匹配人格组合
+function getScores() {
+  const scores = [0,0,0,0];
+  const counts = [0,0,0,0];
+  const firstSigns = [0,0,0,0];
+
+  questions.forEach((question, i) => {
+    if (answers[i] === null) return;
+
+    const value = question.v[answers[i]];
+
+    question.d.forEach((dimension, j) => {
+      scores[dimension] += value[j];
+      counts[dimension]++;
+
+      if (firstSigns[dimension] === 0) {
+        firstSigns[dimension] = value[j];
+      }
+    });
+  });
+
+  return { scores, counts, firstSigns };
+}
+
+function calculateResult() {
+  const unanswered = answers.indexOf(null);
+
+  if (unanswered !== -1) {
+    current = unanswered;
+    renderQuestion();
+    toast("还有题目没有回答哦");
+    return;
+  }
+
+  const { scores, counts, firstSigns } = getScores();
+
+  // 平分时使用该维度首次选择作为确定性决胜规则
+  const signs = scores.map((score, i) =>
+    score === 0 ? firstSigns[i] : Math.sign(score)
+  );
+
+  const pairs = [
+    ["S","F"],
+    ["H","T"],
+    ["I","E"],
+    ["G","C"]
+  ];
+
+  const code = signs.map((sign, i) =>
+    pairs[i][sign > 0 ? 0 : 1]
+  ).join("");
+
+  const profile = profiles[code];
+
+  const percentages = scores.map((score, i) =>
+    Math.round((score / counts[i] + 1) * 50)
+  );
+
+  const strength = scores.map((score, i) =>
+    Math.abs(score / counts[i])
+  );
+
+  const strongest = strength.indexOf(Math.max(...strength));
+
+  const personalNote =
+    scores[strongest] === 0
+    ? "你的几组偏好都比较均衡，可能会根据情境灵活切换自己的相处方式。"
+    : dimensionNotes[strongest][signs[strongest] > 0 ? 0 : 1];
+
+  const dimensionLabels = [
+    ["稳定节奏","自由探索"],
+    ["细腻感受","理性思考"],
+    ["独处充电","热闹充电"],
+    ["共同成长","日常陪伴"]
+  ];
+
+  const dimensionHTML = percentages.map((percent, i) => `
+    <div class="dimension">
+      <div class="dimension-label">
+        <span>${dimensionLabels[i][0]} ${percent}%</span>
+        <span>${100 - percent}% ${dimensionLabels[i][1]}</span>
+      </div>
+      <div class="dimension-track">
+        <div class="dimension-fill" style="width:${percent}%"></div>
+      </div>
+    </div>
+  `).join("");
+
+  const balanceNote = scores.some(score => score === 0)
+    ? "<p class='small'>部分倾向恰好持平，主画像采用该维度首次选择作为平分规则；你也可能喜欢相邻类型。</p>"
+    : "";
+
+  $("resultContent").innerHTML = `
+    <div class="result-top">
+      <div class="eyebrow">YOUR SOULMATE · ${code}</div>
+      <div class="result-icon" aria-hidden="true">${profile.icon}</div>
+      <div class="small">你可能更容易被这种灵魂吸引</div>
+      <h2 class="result-name gradient-text">${profile.name}</h2>
+      <div class="result-en">${profile.en}</div>
+      <div class="result-tags">
+        ${profile.tags.map(tag =>
+          `<span class="tag">${tag}</span>`
+        ).join("")}
+      </div>
+    </div>
+
+    <div class="slogan">「${profile.slogan}」</div>
+
+    <div class="result-section">
+      <h3>01 / 你的正缘特质是什么</h3>
+      <p>${profile.personality}</p>
+
+      <div class="small">✧ 趣味心动画像 · 虚构氛围设定</div>
+
+      <div class="profile-grid">
+        <div class="profile-item">
+          <span>外貌气质</span>${profile.looks}
+        </div>
+        <div class="profile-item">
+          <span>地域氛围</span>${profile.city}
+        </div>
+        <div class="profile-item">
+          <span>学习背景设定</span>${profile.education}
+        </div>
+        <div class="profile-item">
+          <span>幻想相遇场景</span>${profile.scene}
+        </div>
+      </div>
+    </div>
+
+    <div class="result-section">
+      <h3>02 / 为什么是这样的</h3>
+      <p>${profile.why}</p>
+      <p>${personalNote}</p>
+    </div>
+
+    <div class="result-section">
+      <h3>03 / 你的隐藏特质＆小彩蛋</h3>
+      <p>${profile.hidden}</p>
+      <div class="profile-item">✦ ${profile.egg}</div>
+    </div>
+
+    <details>
+      <summary>展开我的四维灵魂倾向</summary>
+      ${dimensionHTML}
+      ${balanceNote}
+      <p class="small">
+        百分比为本次选项对应的倾向分布，
+        不是现实伴侣的匹配概率。
+      </p>
+    </details>
+
+    <div class="small" style="text-align:center;">
+      SOUL CONNECT · 每个灵魂都有自己的浪漫
+    </div>
+  `;
+
+  shareText = [
+    `${profile.icon} 我的正缘画像：${profile.name}`,
+    `关键词：${profile.tags.join(" / ")}`,
+    "",
+    `「${profile.slogan}」`,
+    "",
+    `隐藏彩蛋：${profile.egg}`,
+    "",
+    "你测出来的正缘是什么类型？",
+    "#正缘测试 #灵魂人格测试",
+    "趣味测试，仅供娱乐"
+  ].join("\n");
+
+  showPage("result");
+}
+
+// 本地文件环境下兼容复制功能
+async function copyResult() {
+  if (!shareText) return;
+
+  try {
+    if (!navigator.clipboard) {
+      throw new Error("Clipboard unavailable");
+    }
+    await navigator.clipboard.writeText(shareText);
+    toast("已复制，快去分享你的正缘画像 ♡");
+  } catch {
+    const field = document.createElement("textarea");
+    field.value = shareText;
+    field.style.position = "fixed";
+    field.style.left = "-9999px";
+    document.body.appendChild(field);
+    field.select();
+
+    let success = false;
+
+    try {
+      success = document.execCommand("copy");
+    } catch {}
+
+    field.remove();
+
+    if (success) {
+      toast("已复制你的正缘画像 ♡");
+    } else {
+      window.prompt("长按或手动复制你的分享文案：", shareText);
+    }
+  }
+}
+
+function toast(message) {
+  clearTimeout(toastTimer);
+  $("toast").textContent = message;
+  $("toast").hidden = false;
+
+  toastTimer = setTimeout(() => {
+    $("toast").hidden = true;
+  }, 2500);
+}
+
+$("startBtn").addEventListener("click", startTest);
+$("nextBtn").addEventListener("click", nextQuestion);
+$("prevBtn").addEventListener("click", prevQuestion);
+$("copyBtn").addEventListener("click", copyResult);
+$("restartBtn").addEventListener("click", () => {
+  answers = Array(N).fill(null);
+  current = 0;
+  shareText = "";
+  showPage("home");
+});
+</script>
+</body>
+</html>
